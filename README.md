@@ -18,6 +18,35 @@ Koi draws the scene live with C and OpenGL ES. One executable contains the
 shaders. It runs behind your windows, passes clicks through to the desktop,
 and leaves your wallpaper settings alone.
 
+## This fork: an Omarchy bar toggle
+
+This is a fork of [sunlesspluto/koi-wallpaper](https://github.com/sunlesspluto/koi-wallpaper)
+that adds an [Omarchy](https://omarchy.org/) shell plugin: a fish icon on the
+bar that turns the pond on or off with one click. Koi itself is unchanged.
+
+```sh
+git clone https://github.com/yinon-mitin/koi-wallpaper && cd koi-wallpaper
+make -j"$(nproc)" && make install                  # build koi into ~/.local/bin
+omarchy plugin add https://github.com/yinon-mitin/koi-wallpaper --enable
+omarchy bar put io.github.yinon-mitin.koi --section right
+```
+
+For autostart at login, use the plugin's script instead of starting `koi`
+directly, so a pond you turned off stays off. In `~/.config/hypr/autostart.lua`:
+
+```lua
+o.launch_on_start(os.getenv("HOME") .. "/.config/omarchy/plugins/io.github.yinon-mitin.koi/koictl.sh autostart")
+```
+
+`koictl.sh status|on|off|toggle|autostart` also works from a terminal. Size and
+frame rate default to `--size 480 --fps 60`; override with `KOI_ARGS`. The
+choice to turn it off is remembered in `~/.local/state/omarchy-koi/off`.
+Run the plugin tests with `bash tests/plugin.sh`.
+
+The plugin files (`manifest.json`, `BarWidget.qml`, `koictl.sh`, `i18n/`,
+`tests/plugin.sh`) are MIT-licensed. Upstream Koi has no license file, so its
+code carries no license from this fork.
+
 ## Quick start
 
 You need a Linux machine with a compatible Wayland session and an EGL driver

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.yinon-mitin.koi",
+  "name": "Koi wallpaper",
+  "version": "1.0.0",
+  "author": "yinon-mitin",
+  "license": "MIT",
+  "homepage": "https://github.com/yinon-mitin/koi-wallpaper",
+  "repository": "https://github.com/yinon-mitin/koi-wallpaper",
+  "description": "Bar toggle for the Koi live pond wallpaper.",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": {
+    "displayName": "Koi wallpaper",
+    "description": "Click to turn the Koi pond wallpaper on or off",
+    "category": "Tools",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

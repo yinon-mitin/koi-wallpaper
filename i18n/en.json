@@ -1,0 +1,5 @@
+{
+  "tooltip.on": "Koi pond: on (click to turn off)",
+  "tooltip.off": "Koi pond: off (click to turn on)",
+  "tooltip.missing": "Koi is not installed at ~/.local/bin/koi"
+}
