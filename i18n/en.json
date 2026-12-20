@@ -1,5 +1,5 @@
 {
-  "tooltip.on": "Koi pond: on (click to turn off)",
-  "tooltip.off": "Koi pond: off (click to turn on)",
+  "tooltip.on": "Koi pond: on here. Click: off for this workspace. Right-click: off everywhere",
+  "tooltip.off": "Koi pond: off here. Click: on for this workspace. Right-click: on everywhere",
   "tooltip.missing": "Koi is not installed at ~/.local/bin/koi"
 }

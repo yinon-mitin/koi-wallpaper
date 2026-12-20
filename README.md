@@ -38,9 +38,19 @@ directly, so a pond you turned off stays off. In `~/.config/hypr/autostart.lua`:
 o.launch_on_start(os.getenv("HOME") .. "/.config/omarchy/plugins/io.github.yinon-mitin.koi/koictl.sh autostart")
 ```
 
-`koictl.sh status|on|off|toggle|autostart` also works from a terminal. Size and
-frame rate default to `--size 480 --fps 60`; override with `KOI_ARGS`. The
-choice to turn it off is remembered in `~/.local/state/omarchy-koi/off`.
+Click the icon to turn the pond on or off for **the workspace you are on**;
+right-click to set **every workspace** at once (it flips what this workspace
+shows, then forgets the per-workspace choices). Koi is a single surface that
+Wayland shows on every workspace, so "off here" means the plugin stops koi when
+you switch to that workspace and starts it again on the others. Switching
+between two workspaces that both want it on does not restart it. With several
+monitors it follows the focused workspace.
+
+`koictl.sh` does the work and also runs from a terminal:
+`status|on|off|toggle [workspace]`, `all on|off|toggle`, `apply [workspace]`
+and `autostart`. Size and frame rate default to `--size 480 --fps 60`;
+override with `KOI_ARGS`. Choices live in `~/.local/state/omarchy-koi/`
+(`off` is the default-off flag, `ws/<id>` holds a workspace's pin).
 Run the plugin tests with `bash tests/plugin.sh`.
 
 The plugin files (`manifest.json`, `BarWidget.qml`, `koictl.sh`, `i18n/`,
